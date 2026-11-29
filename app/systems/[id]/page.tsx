@@ -180,8 +180,9 @@ const systems = {
   },
 }
 
-export async function generateMetadata({ params }: { params: { id: string } }): Promise<Metadata> {
-  const system = systems[params.id as keyof typeof systems]
+export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
+  const { id } = await params
+  const system = systems[id as keyof typeof systems]
 
   if (!system) {
     return {
@@ -196,8 +197,8 @@ export async function generateMetadata({ params }: { params: { id: string } }): 
   }
 }
 
-export default function SystemPage({ params }: { params: { id: string } }) {
-  const systemId = params.id
+export default async function SystemPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id: systemId } = await params
   const system = systems[systemId as keyof typeof systems]
 
   if (!system) {

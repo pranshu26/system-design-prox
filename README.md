@@ -29,30 +29,26 @@ Visit our live demo at [systemdesignpro.com](https://systemdesignpro.com) (comin
 
 ### Prerequisites
 
-- Node.js 18.0.0 or later
-- npm or yarn
+- Node.js 22
+- pnpm 10.34.9, as pinned in `package.json`
 
 ### Installation
 
 1. Clone the repository:
-   \`\`\`bash
+   ```bash
    git clone https://github.com/pranshu26/system-design-prox.git
    cd system-design-prox
-   \`\`\`
+   ```
 
 2. Install dependencies:
-   \`\`\`bash
-   npm install
-   # or
-   yarn install
-   \`\`\`
+   ```bash
+   pnpm install --frozen-lockfile
+   ```
 
 3. Run the development server:
-   \`\`\`bash
-   npm run dev
-   # or
-   yarn dev
-   \`\`\`
+   ```bash
+   pnpm dev
+   ```
 
 4. Open [http://localhost:3000](http://localhost:3000) in your browser to see the application.
 
