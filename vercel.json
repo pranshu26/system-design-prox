@@ -1,0 +1,7 @@
+{
+  "git": {
+    "deploymentEnabled": {
+      "codex/systemdesignpro-next-security": false
+    }
+  }
+}

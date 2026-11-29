@@ -153,8 +153,9 @@ const questions = {
   },
 }
 
-export async function generateMetadata({ params }: { params: { id: string } }): Promise<Metadata> {
-  const question = questions[params.id as keyof typeof questions]
+export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
+  const { id } = await params
+  const question = questions[id as keyof typeof questions]
 
   if (!question) {
     return {
@@ -169,8 +170,8 @@ export async function generateMetadata({ params }: { params: { id: string } }): 
   }
 }
 
-export default function InterviewPracticePage({ params }: { params: { id: string } }) {
-  const questionId = params.id
+export default async function InterviewPracticePage({ params }: { params: Promise<{ id: string }> }) {
+  const { id: questionId } = await params
   const question = questions[questionId as keyof typeof questions]
 
   if (!question) {
